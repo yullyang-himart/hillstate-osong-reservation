@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>힐스테이트 오송역 퍼스트 입주 상담 예약 | 롯데하이마트 율량점</title>
+  <style>
+    :root {
+      --bg: #f4f2ee;
+      --surface: #ffffff;
+      --surface-soft: #f7f5f0;
+      --text: #15181e;
+      --text-muted: #5a606c;
+      --line: #e4dfd5;
+      --accent: #d9232e;
+      --accent-dark: #b11721;
+      --accent-glow: rgba(217, 35, 46, 0.25);
+      --gold: #d4a853;
+      --gold-soft: #fbf4e4;
+      --navy: #0e1422;
+      --navy-2: #1a2236;
+      --radius: 20px;
+      --radius-sm: 13px;
+      --shadow: 0 12px 32px rgba(14, 20, 34, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      padding-bottom: calc(44px + env(safe-area-inset-bottom));
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(14, 20, 34, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+    }
+
+    .topbar-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .brand-main {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-call {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero-wrap {
+      background: radial-gradient(circle at 80% 15%, rgba(217, 35, 46, 0.34), transparent 45%),
+                  radial-gradient(circle at 15% 85%, rgba(212, 168, 83, 0.25), transparent 48%),
+                  linear-gradient(155deg, #0b101b 0%, #151d30 55%, #231420 100%);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    #sparkleCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 34px 18px 28px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(212, 168, 83, 0.16);
+      border: 1px solid rgba(212, 168, 83, 0.45);
+      color: #f6d992;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 5.4vw, 40px);
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .hero-highlight {
+      background: linear-gradient(90deg, #ffffff 0%, #f6d992 55%, #ff9b9b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      margin: 0 0 18px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 620px;
+    }
+
+    .hero-tap-hint {
+      display: inline-block;
+      font-size: 12px;
+      color: rgba(246, 217, 146, 0.9);
+      margin-bottom: 20px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px dashed rgba(246, 217, 146, 0.35);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 12px 13px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 3px;
+    }
+
+    .stat-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 13px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .hero-btn-primary {
+      background: linear-gradient(135deg, #e52d38 0%, #c41822 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(217, 35, 46, 0.4);
+    }
+
+    .hero-btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    /* Brand Marquee */
+    .marquee-bar {
+      background: #101624;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      padding: 11px 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 34px;
+      animation: marquee 22s linear infinite;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 22px 16px 0;
+    }
+
+    /* Package Showcase */
+    .showcase-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .sec-desc {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .pkg-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .pkg-tab {
+      appearance: none;
+      min-height: 42px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pkg-tab.is-active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .pkg-panel {
+      display: none;
+      background: linear-gradient(135deg, #faf8f4 0%, #ffffff 100%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .pkg-panel.is-active {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 700px) {
+      .pkg-panel.is-active {
+        grid-template-columns: 1.3fr 0.9fr;
+        align-items: center;
+      }
+    }
+
+    .pkg-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #8c6314;
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .pkg-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .pkg-copy {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .pkg-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pkg-pill {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .pkg-action-box {
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pkg-action-note {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .pkg-apply-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 44px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #f0c265 0%, #d4a853 100%);
+      color: #16181d;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Main Grid */
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 840px) {
+      .grid-main {
+        grid-template-columns: 1.25fr 0.95fr;
+        align-items: start;
+      }
+      .sticky-summary {
+        position: sticky;
+        top: 76px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card + .card {
+      margin-top: 16px;
+    }
+
+    .progress-wrap {
+      margin: 12px 0 18px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .step {
+      margin-bottom: 22px;
+    }
+
+    .step:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 23px;
+      height: 23px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      min-height: 44px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .chip:active {
+      transform: scale(0.97);
+    }
+
+    .chip.is-active {
+      background: #fff3f3;
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      box-shadow: 0 4px 12px rgba(217, 35, 46, 0.12);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .field-row.two {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(217, 35, 46, 0.1);
+    }
+
+    textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    /* Dark Luxe Summary Card */
+    .summary-card {
+      background: linear-gradient(165deg, #131a2b 0%, #1d253a 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      box-shadow: 0 18px 40px rgba(14, 20, 34, 0.22);
+    }
+
+    .summary-card .sec-title {
+      color: #ffffff;
+    }
+
+    .summary-card .sec-desc {
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 14px;
+    }
+
+    .summary-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #f4f6fb;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 15px;
+      user-select: text;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.1s, filter 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-kakao {
+      background: linear-gradient(135deg, #ffe300 0%, #f5cc00 100%);
+      color: #1c1700;
+      box-shadow: 0 10px 24px rgba(255, 227, 0, 0.25);
+    }
+
+    .btn-copy {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-call {
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .helper-note {
+      margin: 11px 0 0;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Benefits */
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .benefit-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .benefit-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .benefit-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .benefit-item strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+    }
+
+    .benefit-item span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* FAQ */
+    .faq-item {
+      border-top: 1px solid var(--line);
+      padding: 13px 0;
+    }
+
+    .faq-item:first-of-type {
+      border-top: none;
+      padding-top: 4px;
+    }
+
+    .faq-q {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .faq-a {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Store */
+    .store-rows {
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    .store-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .store-key {
+      width: 68px;
+      flex-shrink: 0;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: #15181e;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 60;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-main"><span class="brand-dot"></span>롯데하이마트 율량점</span>
+        <span class="brand-sub">힐스테이트 오송역 퍼스트 입주 전담</span>
+      </div>
+      <div class="top-actions">
+        <a class="top-call" href="tel:043-218-6677">043-218-6677</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-wrap" id="heroArea">
+    <canvas id="sparkleCanvas"></canvas>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">힐스테이트 오송역 퍼스트 · 입주 가전 VIP 사전예약</div>
+      <h1><span class="hero-highlight">새 집의 시작,</span><br />율량점 1:1 맞춤 견적으로</h1>
+      <p class="hero-desc">
+        총 2,094세대 입주 고객님을 위한 전담 상담 예약 페이지입니다.
+        원하는 날짜와 평형만 고르시면 기다림 없이 바로 비교 견적을 받아보실 수 있어요.
+      </p>
+      <div class="hero-tap-hint">배경을 터치하면 축하 불꽃이 올라가요 ✨</div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-label">단지 규모</div>
+          <div class="stat-val">2,094세대</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">입주 예정</div>
+          <div class="stat-val">2027년 2월</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">상담 매장</div>
+          <div class="stat-val">율량점 10~20시</div>
+        </div>
+      </div>
+      <div class="hero-cta-row">
+        <a class="hero-btn hero-btn-primary" href="#bookingForm">지금 상담 예약하기</a>
+        <a class="hero-btn hero-btn-ghost" href="#pkgShowcase">평형별 추천 조합 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-bar" aria-hidden="true">
+    <div class="marquee-track">
+      <span>SAMSUNG</span><span>·</span>
+      <span>LG전자</span><span>·</span>
+      <span>Apple</span><span>·</span>
+      <span>Dyson</span><span>·</span>
+      <span>Roborock</span><span>·</span>
+      <span>Shark</span><span>·</span>
+      <span>CUCKOO</span><span>·</span>
+      <span>SAMSUNG</span><span>·</span>
+      <span>LG전자</span><span>·</span>
+      <span>Apple</span><span>·</span>
+      <span>Dyson</span><span>·</span>
+      <span>Roborock</span><span>·</span>
+      <span>Shark</span><span>·</span>
+      <span>CUCKOO</span>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="showcase-card" id="pkgShowcase">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">우리 집 평형별 인기 가전 조합</h2>
+          <p class="sec-desc">평형을 눌러 보시고, 마음에 드는 조합은 버튼 한 번으로 예약에 바로 담아보세요.</p>
+        </div>
+      </div>
+
+      <div class="pkg-tabs">
+        <button type="button" class="pkg-tab is-active" data-pkg="59">59㎡ 실속 패키지</button>
+        <button type="button" class="pkg-tab" data-pkg="74">74㎡ 밸런스 패키지</button>
+        <button type="button" class="pkg-tab" data-pkg="84">84A·B㎡ 풀패키지</button>
+      </div>
+
+      <div class="pkg-panel is-active" id="pkg-59">
+        <div>
+          <span class="pkg-badge">59㎡ · 신혼·1~2인 가구 추천</span>
+          <h3 class="pkg-title">동선 깔끔한 필수 가전 4종 조합</h3>
+          <p class="pkg-copy">공간 활용도가 중요한 59㎡ 구조에 맞춰 빌트인 규격과 세탁실 사이즈부터 맞춰 드립니다.</p>
+          <div class="pkg-items">
+            <span class="pkg-pill">냉장고</span>
+            <span class="pkg-pill">세탁기·건조기(워시타워)</span>
+            <span class="pkg-pill">TV 55~65형</span>
+            <span class="pkg-pill">로봇청소기</span>
+          </div>
+        </div>
+        <div class="pkg-action-box">
+          <div class="pkg-action-note">일시불 vs 가전 구독 총납부액까지 나란히 비교해 드려요.</div>
+          <button type="button" class="pkg-apply-btn" data-apply-pyeong="59㎡" data-apply-items="냉장고·김치냉장고,세탁기·건조기,TV,로봇청소기">이 조합으로 예약 담기</button>
+        </div>
+      </div>
+
+      <div class="pkg-panel" id="pkg-74">
+        <div>
+          <span class="pkg-badge">74㎡ · 3인 가족·신혼 확장 추천</span>
+          <h3 class="pkg-title">생활 만족도 높이는 5종 밸런스 조합</h3>
+          <p class="pkg-copy">주방 가전과 거실 대형 TV까지, 다품목 묶음 할인과 입주 혜택을 함께 설계해 드립니다.</p>
+          <div class="pkg-items">
+            <span class="pkg-pill">냉장고·김치냉장고</span>
+            <span class="pkg-pill">세탁기·건조기</span>
+            <span class="pkg-pill">TV 65~75형</span>
+            <span class="pkg-pill">식기세척기·인덕션</span>
+            <span class="pkg-pill">로봇청소기</span>
+          </div>
+        </div>
+        <div class="pkg-action-box">
+          <div class="pkg-action-note">단품 구매와 묶음 견적 차이를 표로 바로 확인해 보세요.</div>
+          <button type="button" class="pkg-apply-btn" data-apply-pyeong="74㎡" data-apply-items="냉장고·김치냉장고,세탁기·건조기,TV,식기세척기·인덕션,로봇청소기">이 조합으로 예약 담기</button>
+        </div>
+      </div>
+
+      <div class="pkg-panel" id="pkg-84">
+        <div>
+          <span class="pkg-badge">84A·B㎡ · 온 가족 프리미엄 추천</span>
+          <h3 class="pkg-title">거실·주방·청정까지 한 번에 풀패키지</h3>
+          <p class="pkg-copy">대형 가전과 계절 가전, 케어 구독 상품까지 입주 일정에 맞춰 가장 유리한 조건으로 구성합니다.</p>
+          <div class="pkg-items">
+            <span class="pkg-pill">냉장고·김치냉장고</span>
+            <span class="pkg-pill">세탁기·건조기</span>
+            <span class="pkg-pill">TV 75~85형</span>
+            <span class="pkg-pill">에어컨</span>
+            <span class="pkg-pill">식기세척기·인덕션</span>
+            <span class="pkg-pill">로봇청소기</span>
+          </div>
+        </div>
+        <div class="pkg-action-box">
+          <div class="pkg-action-note">입주일 맞춘 예약 배송과 사후 케어까지 한 번에 안내받으세요.</div>
+          <button type="button" class="pkg-apply-btn" data-apply-pyeong="84A㎡" data-apply-items="냉장고·김치냉장고,세탁기·건조기,TV,에어컨,식기세척기·인덕션,로봇청소기">이 조합으로 예약 담기</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-main" id="bookingForm">
+      <div>
+        <section class="card">
+          <h2 class="sec-title">1분 입주 상담 예약</h2>
+          <p class="sec-desc">원하시는 조건을 누르면 오른쪽(아래)에 예약 카드가 실시간으로 완성됩니다.</p>
+          <div class="progress-wrap"><div class="progress-fill" id="progressBar"></div></div>
+
+          <div class="step">
+            <div class="step-label"><span class="step-num">1</span>상담 방식</div>
+            <div class="chip-group" data-single="method">
+              <button type="button" class="chip is-active" data-value="매장 방문 상담">매장 방문 상담</button>
+              <button type="button" class="chip" data-value="전화 상담">전화 상담</button>
+              <button type="button" class="chip" data-value="카톡 사전 견적">카톡 사전 견적</button>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-label"><span class="step-num">2</span>희망 날짜 · 시간대</div>
+            <div class="field-row" style="margin-bottom: 10px;">
+              <div class="field">
+                <label for="visitDate">방문 또는 상담 희망일 (매일 10:00~20:00 운영)</label>
+                <input id="visitDate" type="date" />
+              </div>
+            </div>
+            <div class="chip-group" data-single="timeSlot">
+              <button type="button" class="chip is-active" data-value="오전 (10:00~12:00)">오전 10~12시</button>
+              <button type="button" class="chip" data-value="점심 (12:00~14:00)">점심 12~14시</button>
+              <button type="button" class="chip" data-value="오후 (14:00~17:00)">오후 14~17시</button>
+              <button type="button" class="chip" data-value="저녁 (17:00~19:30)">저녁 17~19시</button>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-label"><span class="step-num">3</span>입주 평형 · 구매 방식</div>
+            <div class="chip-group" data-single="pyeong" style="margin-bottom: 10px;">
+              <button type="button" class="chip is-active" data-value="59㎡">59㎡</button>
+              <button type="button" class="chip" data-value="74㎡">74㎡</button>
+              <button type="button" class="chip" data-value="84A㎡">84A㎡</button>
+              <button type="button" class="chip" data-value="84B㎡">84B㎡</button>
+              <button type="button" class="chip" data-value="미정">미정</button>
+            </div>
+            <div class="chip-group" data-single="payType">
+              <button type="button" class="chip is-active" data-value="일시불·구독 비교 상담">일시불·구독 비교</button>
+              <button type="button" class="chip" data-value="일시불 구매 위주">일시불 위주</button>
+              <button type="button" class="chip" data-value="가전 구독 위주">가전 구독 위주</button>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-label"><span class="step-num">4</span>관심 가전 (복수 선택 가능)</div>
+            <div class="chip-group" data-multi="items">
+              <button type="button" class="chip is-active" data-value="냉장고·김치냉장고">냉장고·김치냉장고</button>
+              <button type="button" class="chip is-active" data-value="세탁기·건조기">세탁기·건조기</button>
+              <button type="button" class="chip" data-value="TV">TV</button>
+              <button type="button" class="chip" data-value="에어컨">에어컨</button>
+              <button type="button" class="chip" data-value="로봇청소기">로봇청소기</button>
+              <button type="button" class="chip" data-value="식기세척기·인덕션">식기세척기·인덕션</button>
+              <button type="button" class="chip" data-value="공기청정기·소형가전">공기청정기·기타</button>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-label"><span class="step-num">5</span>예약자 정보 (선택)</div>
+            <div class="field-row two" style="margin-bottom: 10px;">
+              <div class="field">
+                <label for="custName">성함</label>
+                <input id="custName" type="text" placeholder="예: 홍길동" />
+              </div>
+              <div class="field">
+                <label for="custPhone">연락처</label>
+                <input id="custPhone" type="tel" placeholder="예: 010-0000-0000" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="custMemo">추가 요청사항</label>
+              <textarea id="custMemo" placeholder="예: 신혼가전 패키지 비교 원해요 / 기존 냉장고 사이즈 문의"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="sec-title">율량점 입주 고객 혜택</h2>
+          <div class="benefit-grid">
+            <div class="benefit-item">
+              <div class="benefit-num">BENEFIT 01</div>
+              <strong>다품목 묶음 비교</strong>
+              <span>단품과 패키지, 일시불과 구독의 총금액을 나란히 비교해 드립니다.</span>
+            </div>
+            <div class="benefit-item">
+              <div class="benefit-num">BENEFIT 02</div>
+              <strong>평형별 규격 체크</strong>
+              <span>59·74·84㎡ 구조에 맞는 냉장고장·세탁실 치수를 미리 확인합니다.</span>
+            </div>
+            <div class="benefit-item">
+              <div class="benefit-num">BENEFIT 03</div>
+              <strong>입주일 맞춤 배송</strong>
+              <span>혜택은 먼저 챙기고 배송·설치는 입주 일정에 맞춰 조율합니다.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="sec-title">자주 묻는 질문</h2>
+          <div class="faq-item">
+            <div class="faq-q">Q. 입주까지 시간이 남았는데 미리 상담받아도 되나요?</div>
+            <div class="faq-a">네, 미리 평형별 견적과 혜택을 확인해 두시면 입주 직전에 급하게 고르실 필요 없이 유리한 조건을 비교하실 수 있습니다.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Q. 한두 품목만 사거나 기존 가전과 섞어서 사도 되나요?</div>
+            <div class="faq-a">물론입니다. 꼭 필요한 품목만 골라 일시불과 구독 조건을 따로 또는 함께 비교해 드립니다.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Q. 예약 후 바로 채팅이 연결되나요?</div>
+            <div class="faq-a">네, 노란색 '카카오톡 채팅 열기' 버튼을 누르면 예약 내용이 복사되면서 율량점 1:1 채팅창으로 바로 연결됩니다.</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="sec-title">오시는 길 · 매장 안내</h2>
+          <div class="store-rows">
+            <div class="store-row"><span class="store-key">매장</span><span>롯데하이마트 율량점</span></div>
+            <div class="store-row"><span class="store-key">주소</span><span>충청북도 청주시 청원구 주성로 158 (율량동)</span></div>
+            <div class="store-row"><span class="store-key">영업시간</span><span>매일 10:00 ~ 20:00 (명절 휴무)</span></div>
+            <div class="store-row"><span class="store-key">전화</span><span>043-218-6677</span></div>
+            <div class="store-row"><span class="store-key">주차</span><span>매장 전용 주차장 이용 가능</span></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="sticky-summary">
+        <section class="summary-card">
+          <h2 class="sec-title">예약 내용 미리보기</h2>
+          <p class="sec-desc">버튼을 누르면 내용이 자동 복사되고 율량점 카카오톡 1:1 채팅창이 바로 열립니다.</p>
+          <div id="summaryText" class="summary-box"></div>
+          <div class="btn-stack">
+            <a id="kakaoBtn" class="btn btn-kakao" href="https://pf.kakao.com/_xbfUtxl/chat" target="_blank" rel="noopener noreferrer">예약 내용 복사하고 카카오톡 열기 →</a>
+            <button type="button" id="copyBtn" class="btn btn-copy">예약 내용만 복사하기</button>
+            <a class="btn btn-call" href="tel:043-218-6677">전화 상담 연결 (043-218-6677)</a>
+          </div>
+          <p class="helper-note">
+            * 채팅창이 열리면 입력창을 길게 눌러 붙여넣기 후 전송해 주세요.
+          </p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" class="toast">예약 내용이 복사되었어요</div>
+
+  <script>
+    (function () {
+      const state = {
+        method: "매장 방문 상담",
+        timeSlot: "오전 (10:00~12:00)",
+        pyeong: "59㎡",
+        payType: "일시불·구독 비교 상담",
+        items: ["냉장고·김치냉장고", "세탁기·건조기"]
+      };
+
+      const visitDate = document.getElementById("visitDate");
+      const custName = document.getElementById("custName");
+      const custPhone = document.getElementById("custPhone");
+      const custMemo = document.getElementById("custMemo");
+      const summaryText = document.getElementById("summaryText");
+      const kakaoBtn = document.getElementById("kakaoBtn");
+      const copyBtn = document.getElementById("copyBtn");
+      const toast = document.getElementById("toast");
+
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const yyyy = tomorrow.getFullYear();
+      const mm = String(tomorrow.getMonth() + 1).padStart(2, "0");
+      const dd = String(tomorrow.getDate()).padStart(2, "0");
+      visitDate.value = `${yyyy}-${mm}-${dd}`;
+
+      function formatDate(val) {
+        if (!val) return "날짜 미정";
+        const [y, m, d] = val.split("-");
+        const dt = new Date(Number(y), Number(m) - 1, Number(d));
+        const days = ["일", "월", "화", "수", "목", "금", "토"];
+        return `${y}.${m}.${d} (${days[dt.getDay()]})`;
+      }
+
+      function buildMessage() {
+        const itemsText = state.items.length ? state.items.join(", ") : "미정 (매장 상담 시 결정)";
+        const lines = [
+          "[힐스테이트 오송역 퍼스트 입주 상담 예약]",
+          `- 상담 방식: ${state.method}`,
+          `- 희망 일시: ${formatDate(visitDate.value)} · ${state.timeSlot}`,
+          `- 입주 평형: ${state.pyeong}`,
+          `- 구매 방식: ${state.payType}`,
+          `- 관심 가전: ${itemsText}`
+        ];
+        if (custName.value.trim()) lines.push(`- 예약자: ${custName.value.trim()}`);
+        if (custPhone.value.trim()) lines.push(`- 연락처: ${custPhone.value.trim()}`);
+        if (custMemo.value.trim()) lines.push(`- 요청사항: ${custMemo.value.trim()}`);
+        return lines.join("\n");
+      }
+
+      function render() {
+        summaryText.textContent = buildMessage();
+      }
+
+      function setSingleChip(groupKey, value) {
+        const group = document.querySelector(`[data-single="${groupKey}"]`);
+        if (!group) return;
+        group.querySelectorAll(".chip").forEach((b) => {
+          b.classList.toggle("is-active", b.getAttribute("data-value") === value);
+        });
+        state[groupKey] = value;
+      }
+
+      function setMultiChips(groupKey, values) {
+        const group = document.querySelector(`[data-multi="${groupKey}"]`);
+        if (!group) return;
+        state[groupKey] = [...values];
+        group.querySelectorAll(".chip").forEach((b) => {
+          b.classList.toggle("is-active", values.includes(b.getAttribute("data-value")));
+        });
+      }
+
+      document.querySelectorAll("[data-single]").forEach((group) => {
+        const key = group.getAttribute("data-single");
+        group.querySelectorAll(".chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            setSingleChip(key, btn.getAttribute("data-value"));
+            render();
+          });
+        });
+      });
+
+      document.querySelectorAll("[data-multi]").forEach((group) => {
+        const key = group.getAttribute("data-multi");
+        group.querySelectorAll(".chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-value");
+            btn.classList.toggle("is-active");
+            if (btn.classList.contains("is-active")) {
+              if (!state[key].includes(val)) state[key].push(val);
+            } else {
+              state[key] = state[key].filter((v) => v !== val);
+            }
+            render();
+          });
+        });
+      });
+
+      // Package showcase tabs & apply
+      document.querySelectorAll(".pkg-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const pkg = tab.getAttribute("data-pkg");
+          document.querySelectorAll(".pkg-tab").forEach((t) => t.classList.remove("is-active"));
+          document.querySelectorAll(".pkg-panel").forEach((p) => p.classList.remove("is-active"));
+          tab.classList.add("is-active");
+          const panel = document.getElementById(`pkg-${pkg}`);
+          if (panel) panel.classList.add("is-active");
+        });
+      });
+
+      document.querySelectorAll(".pkg-apply-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pyeong = btn.getAttribute("data-apply-pyeong");
+          const items = btn.getAttribute("data-apply-items").split(",");
+          setSingleChip("pyeong", pyeong);
+          setMultiChips("items", items);
+          render();
+          document.getElementById("bookingForm").scrollIntoView({ behavior: "smooth" });
+          showToast(`${pyeong} 추천 조합을 예약에 담았어요`);
+        });
+      });
+
+      [visitDate, custName, custPhone, custMemo].forEach((el) => {
+        el.addEventListener("input", render);
+      });
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+      }
+
+      async function copyMessage() {
+        const msg = buildMessage();
+        try {
+          await navigator.clipboard.writeText(msg);
+          return true;
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = msg;
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        }
+      }
+
+      kakaoBtn.addEventListener("click", () => {
+        copyMessage();
+        showToast("예약 내용을 복사했어요! 카톡에 붙여넣기 해 주세요");
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        await copyMessage();
+        showToast("예약 내용이 복사되었어요");
+      });
+
+      // Interactive hero sparkle/firework animation
+      const heroArea = document.getElementById("heroArea");
+      const canvas = document.getElementById("sparkleCanvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = heroArea.clientWidth;
+        canvas.height = heroArea.clientHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      function burst(x, y, count = 26) {
+        const colors = ["#f6d992", "#ff7c85", "#ffffff", "#ffd257", "#ff4d5a"];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const speed = 1.6 + Math.random() * 4.2;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            life: 1,
+            decay: 0.016 + Math.random() * 0.016,
+            size: 1.8 + Math.random() * 2.6,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      heroArea.addEventListener("click", (e) => {
+        if (e.target.closest("a, button")) return;
+        const rect = heroArea.getBoundingClientRect();
+        burst(e.clientX - rect.left, e.clientY - rect.top, 30);
+      });
+
+      // Initial subtle celebratory burst
+      setTimeout(() => {
+        burst(canvas.width * 0.78, canvas.height * 0.32, 22);
+      }, 350);
+
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles = particles.filter((p) => p.life > 0);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.07;
+          p.life -= p.decay;
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(tick);
+      }
+      tick();
+
+      render();
+    })();
+  </script>
+</body>
+</html>
